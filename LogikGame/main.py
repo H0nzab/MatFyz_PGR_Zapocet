@@ -1,5 +1,5 @@
 import tkinter as tk
-from ui.solo_mode import SoloMode # Musíš vytvořit tyto soubory
+from ui.solo_mode import SoloMode
 from ui.duel_mode import DuelMode
 from ui.expert_mode import ExpertMode
 
