@@ -84,7 +84,7 @@ class DuelMode(BaseLogikGUI):
         c_h, b_h = vyhodnot_pokus(self.tajny_kod, self.aktualni_tip)
         self.vykresli_radek(self.canvas_hrac, self.aktualni_tip, c_h, b_h)
         
-        # 2. TAH POČÍTAČE (Minimax)
+        # 2. TAH POČÍTAČE
         tip_pc = self.mozek.navrhni_nejlepsi_tip()
         c_p, b_p = vyhodnot_pokus(self.tajny_kod, tip_pc)
         self.mozek.filtruj(tip_pc, (c_p, b_p))

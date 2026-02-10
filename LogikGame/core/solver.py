@@ -1,5 +1,6 @@
 from itertools import permutations
 from .engine import vyhodnot_pokus
+import random
 
 class LogikSolver:
     def __init__(self, pocet=5, rozsah=8):
@@ -7,6 +8,8 @@ class LogikSolver:
         self.kandidati = list(permutations(range(1, rozsah + 1), pocet))
         self.puvodni_pocet = len(self.kandidati)
 
+    # Hlavní část mého programu 
+    # Důkaz správnosti přes matematickou indukci
     def filtruj(self, posledni_tip, vysledek):
         """Odstraní nevyhovující kombinace."""
         self.kandidati = [
@@ -15,26 +18,29 @@ class LogikSolver:
         ]
 
     def ziskej_odhad_pravdepodobnosti(self):
+        """Vrátí pravděpodobnost na základě zbývajících možností"""
         if not self.kandidati:
             return 0
         return (1 / len(self.kandidati)) * 100
 
     def navrhni_tip(self):
         """Vrátí další tip (náhodný ze zbývajících)."""
-        import random
         return random.choice(self.kandidati) if self.kandidati else None
     
+    # Jenom návrh lepšího tipování 
+    # V podstatě operuje o jednu úroveň dopředu a zjistí, jak moc tip ořeže zbylé možnosti
+    # Poté zvolí tip, který ořeže nejvíce
+    """
     def navrhni_nejlepsi_tip(self):
-        """Implementace zjednodušeného Minimaxu pro hledání nejlepšího tahu."""
+        # Implementace zjednodušeného Minimaxu pro hledání nejlepšího tahu.
         if len(self.kandidati) > 500: 
-            # Pokud je možností moc, minimax by trval věčnost, vezmeme náhodný
-            import random
+            # Vezmeme náhodný tip
             return random.choice(self.kandidati)
             
         nejlepsi_tah = None
         min_max_zbyvajicich = float('inf')
 
-        # Prohledáváme kandidáty a hledáme ten, který nejvíc 'řeže' seznam
+        # Prohledáváme kandidáty a hledáme ten, který nejvíc zmenší seznam
         for tip in self.kandidati[:100]: # Omezení na vzorek pro rychlost
             skore_odpovedi = {}
             for k in self.kandidati:
@@ -47,3 +53,4 @@ class LogikSolver:
                 nejlepsi_tah = tip
                 
         return nejlepsi_tah if nejlepsi_tah else self.kandidati[0]
+    """

@@ -2,10 +2,10 @@ import tkinter as tk
 from tkinter import messagebox
 from .base_gui import BaseLogikGUI, BARVY
 from core.engine import vyhodnot_pokus
-
+from core.solver import LogikSolver
 class SoloMode(BaseLogikGUI):
     def __init__(self, root):
-        from core.solver import LogikSolver
+        
         super().__init__(root, "Logik - Hádejte sami")
         self.mozek = LogikSolver()
         self.tah = 0

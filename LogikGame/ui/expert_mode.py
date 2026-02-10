@@ -9,7 +9,6 @@ class ExpertMode(BaseLogikGUI):
         from core.solver import LogikSolver
         super().__init__(root, "Logik - Expert řešení")
         
-        # Inicializace solveru - řeší chybu AttributeError z tvého screenu
         self.mozek = LogikSolver()
         self.tah = 0
         self.vytvor_rozhrani()
@@ -62,16 +61,16 @@ class ExpertMode(BaseLogikGUI):
     def proved_tah(self):
         self.tah += 1
         # Využití tvého optimalizovaného algoritmu ze solver.py
-        tip = self.mozek.navrhni_nejlepsi_tip()
+        tip = self.mozek.navrhni_tip()
         
         if not tip:
             messagebox.showwarning("Konec", "Žádné další možnosti neexistují.")
             return
 
-        # Vyhodnocení pokusu pomocí enginu
+        # Vyhodnocení pokusu
         c, b = vyhodnot_pokus(self.tajny_kod, tip)
         
-        # Filtrace možností - klíč k "inteligenci" počítače
+        # Filtrace možností
         self.mozek.filtruj(tip, (c, b))
         
         # Vykreslení výsledku do historie
